@@ -130,6 +130,7 @@ em { font-style: italic; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
 }
 .logo__mark svg { width: 24px; height: 24px; }
+.logo__img { height: 44px; width: auto; display: block; }
 .logo__text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo__text strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .logo__text small { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
@@ -267,6 +268,7 @@ em { font-style: italic; }
   background: radial-gradient(circle, rgba(20, 184, 166, .16), transparent 60%);
 }
 .academy .container { position: relative; }
+.academy__logo { display: block; width: min(360px, 100%); height: auto; margin-bottom: 28px; }
 .academy .section__title em { color: var(--teal-2); }
 .academy .section__intro { color: rgba(255, 255, 255, .62); }
 
@@ -526,6 +528,8 @@ em { font-style: italic; }
 .footer__pattern { opacity: .04; filter: invert(1); }
 .footer__grid { position: relative; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr; gap: 50px; padding-bottom: 60px; }
 .footer__brand p { margin: 20px 0 22px; font-size: 14.5px; }
+.footer__logo-link { display: inline-block; }
+.footer__logo { display: block; width: 240px; height: auto; }
 .footer h4 { color: #fff; font-family: var(--font-display); font-size: 19px; font-weight: 400; margin-bottom: 18px; }
 .footer__col ul { display: grid; gap: 10px; font-size: 14.5px; }
 .footer__col a:hover { color: var(--teal-2); }
@@ -609,6 +613,7 @@ em { font-style: italic; }
 @media (max-width: 640px) {
   .container { width: calc(100% - 32px); }
   .logo__text small { display: none; }
+  .logo__img { height: 36px; }
   .hero { padding-bottom: 80px; }
   .hero__actions .btn { width: 100%; }
   .trust { flex-direction: column; gap: 10px; }
