@@ -4,8 +4,10 @@
    ========================================================= */
 const CONFIG = {
   academyName: "Online Advanced Dentistry School", // nombre oficial de la escuela / academia
-  whatsapp: "",                           // solo dígitos con lada país, ej: "5219511234567"
-  whatsappDisplay: "",                    // ej: "951 123 4567"
+  whatsapp: "529514714378",               // WhatsApp general (cursos e información) · solo dígitos con lada país
+  whatsappDisplay: "951 471 4378",
+  whatsappCitas: "529511409596",          // WhatsApp para citas de pacientes
+  whatsappCitasDisplay: "951 140 9596",
   youtubeChannel: "https://www.youtube.com/@DoctorPedroGamez",
   youtubeVideoId: "6Spl0PhWNA4",          // video principal
   lmsUrl: "",                             // URL de la plataforma de cursos
@@ -53,13 +55,13 @@ const CONFIG = {
     }
   });
 
-  const waLink = (text = "") =>
-    CONFIG.whatsapp
-      ? `https://wa.me/${CONFIG.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`
+  const waLink = (text = "", number = CONFIG.whatsapp) =>
+    number
+      ? `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`
       : null;
 
   const waFloat = $("#waFloat");
-  const waDefault = waLink("Hola Dr. Pedro, me gustaría agendar una consulta.");
+  const waDefault = waLink("Hola Dr. Pedro, me gustaría agendar una consulta.", CONFIG.whatsappCitas || CONFIG.whatsapp);
   if (waDefault) {
     waFloat.href = waDefault;
   } else {
@@ -186,7 +188,8 @@ const CONFIG = {
       `Motivo: ${f.get("motivo")}\n` +
       `Teléfono: ${f.get("telefono")}\n` +
       (f.get("mensaje") ? `Mensaje: ${f.get("mensaje")}` : "");
-    const url = waLink(msg);
+    const number = f.get("tipo") === "Paciente" ? CONFIG.whatsappCitas || CONFIG.whatsapp : CONFIG.whatsapp;
+    const url = waLink(msg, number);
     if (url) {
       window.open(url, "_blank", "noopener");
     } else {
