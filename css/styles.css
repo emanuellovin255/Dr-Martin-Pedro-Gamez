@@ -140,6 +140,7 @@ em { font-style: italic; }
 
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav__list { display: flex; gap: 4px; }
+.nav__link, .logo__text { white-space: nowrap; }
 .nav__link {
   position: relative; display: block; padding: 8px 12px;
   font-size: 14.5px; font-weight: 500; color: var(--ink-2);
@@ -384,6 +385,25 @@ em { font-style: italic; }
 .yt__meta strong { display: block; font-size: 14.5px; line-height: 1.35; font-weight: 600; margin-bottom: 4px; }
 .yt__meta small { font-size: 12.5px; color: var(--muted); }
 
+/* ---------- Consultorios ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sedes { background: var(--ivory); }
+.sedes__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sede {
+  display: flex; flex-direction: column; padding: 30px; border-radius: var(--radius);
+  background: var(--white); border: 1px solid var(--line);
+  transition: transform .4s var(--ease), box-shadow .4s;
+}
+.sede:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.sede__city { align-self: flex-start; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--teal); background: var(--teal-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 18px; }
+.sede h3 { font-family: var(--font-display); font-size: 22px; font-weight: 400; letter-spacing: -.015em; line-height: 1.25; margin-bottom: 10px; }
+.sede__addr { color: var(--muted); font-size: 14.5px; margin: 0 0 22px; }
+.sede__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.sede__links a { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 600; font-size: 14.5px; }
+.sede__links a:hover { text-decoration: underline; }
+.sede__links a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.sede__links svg { font-size: 16px; }
+
 /* ---------- Clinic ---------- */
 .clinic { background: var(--white); }
 .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -574,8 +594,10 @@ em { font-style: italic; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
+  .header__inner { gap: 12px; }
+  .nav { gap: 10px; }
   .nav__list { gap: 0; }
-  .nav__link { padding: 8px 9px; font-size: 14px; }
+  .nav__link { padding: 8px 6px; font-size: 13.5px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .academy__cta { grid-template-columns: 1fr; }
   .notify input { min-width: 0; flex: 1; }
@@ -603,7 +625,7 @@ em { font-style: italic; }
   .school__grid { grid-template-columns: 1fr; }
   .values { grid-template-columns: repeat(3, 1fr); }
   .goals { grid-template-columns: repeat(2, 1fr); }
-  .courses, .services, .quotes { grid-template-columns: 1fr 1fr; }
+  .courses, .services, .quotes, .sedes__grid { grid-template-columns: 1fr 1fr; }
   .service--wide { grid-column: span 2; }
   .steps__list { grid-template-columns: 1fr; gap: 20px; }
   .about__grid { gap: 50px; }
@@ -622,7 +644,7 @@ em { font-style: italic; }
   .portrait__initials { font-size: 90px; }
   .scroll-hint { display: none; }
   .marquee span { font-size: 20px; }
-  .audience__grid, .courses, .services, .quotes, .stats, .form__row, .values, .goals { grid-template-columns: 1fr; }
+  .audience__grid, .courses, .services, .quotes, .sedes__grid, .stats, .form__row, .values, .goals { grid-template-columns: 1fr; }
   .school__card, .school__block { padding: 26px; }
   .service--wide { grid-column: auto; }
   .service, .course, .quote { padding: 26px; }
